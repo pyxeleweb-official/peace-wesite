@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHOES OF PEACE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loader">
+        <div class="loader-text">
+            <span class="char">P</span><span class="char">E</span><span class="char">A</span><span class="char">C</span><span class="char">E</span>
+            <span class="char space"></span>
+            <span class="char">B</span><span class="char">E</span><span class="char">G</span><span class="char">I</span><span class="char">N</span><span class="char">S</span>
+        </div>
+        <div class="loader-line"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-logo">PEACE</div>
+        <div class="nav-progress">
+            <div class="nav-progress-bar"></div>
+        </div>
+        <div class="nav-section">01 / 16</div>
+        <button class="nav-games-btn" onclick="scrollToGames()">
+            <span class="games-icon">🎮</span>
+            <span class="games-text">Play</span>
+        </button>
+    </nav>
+
+    <main class="smooth-wrapper">
+        <!-- Page 1: Hero -->
+        <section class="page hero" data-page="1">
+            <div class="hero-bg"></div>
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content">
+                <h1 class="hero-title mask-reveal">
+                    <span class="line">ECHOES</span>
+                    <span class="line">OF</span>
+                    <span class="line">SILENCE</span>
+                </h1>
+                <p class="hero-subtitle mask-reveal">
+                    In the spaces between conflict,<br>humanity speaks in whispers.
+                </p>
+                <div class="hero-scroll-hint">
+                    <span>Scroll to Witness</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+            <div class="hero-gradient"></div>
+        </section>
+
+        <!-- Page 2: Destruction Data -->
+        <section class="page destruction" data-page="2">
+            <div class="destruction-bg"></div>
+            <div class="destruction-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">THE WEIGHT</span>
+                    <span class="line">OF ABSENCE</span>
+                </h2>
+                <div class="data-intro mask-reveal">
+                    <p>Armed conflict reached devastating levels in 2024, with the highest number of state-based conflicts since World War II. Below is verified data from the world's most authoritative sources on conflict and displacement.</p>
+                </div>
+                <div class="data-grid">
+                    <div class="data-card" data-value="123200000">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix">M</span>
+                        </div>
+                        <div class="data-label">Forcibly Displaced Worldwide</div>
+                        <div class="data-source">Source: UNHCR Global Trends 2024</div>
+                        <div class="data-line"></div>
+                    </div>
+                    <div class="data-card" data-value="239000">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix">K</span>
+                        </div>
+                        <div class="data-label">Conflict Deaths in 2024</div>
+                        <div class="data-source">Source: SIPRI Yearbook 2025</div>
+                        <div class="data-line"></div>
+                    </div>
+                    <div class="data-card" data-value="473000000">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix">M</span>
+                        </div>
+                        <div class="data-label">Children in Conflict Zones</div>
+                        <div class="data-source">Source: UNICEF 2024</div>
+                        <div class="data-line"></div>
+                    </div>
+                    <div class="data-card" data-value="49">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix"></span>
+                        </div>
+                        <div class="data-label">Countries in Armed Conflict</div>
+                        <div class="data-source">Source: SIPRI 2024-2025</div>
+                        <div class="data-line"></div>
+                    </div>
+                    <div class="data-card" data-value="47200000">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix">M</span>
+                        </div>
+                        <div class="data-label">Children Displaced by Conflict</div>
+                        <div class="data-source">Source: UNICEF 2023 Data</div>
+                        <div class="data-line"></div>
+                    </div>
+                    <div class="data-card" data-value="32990">
+                        <div class="data-number">
+                            <span class="counter">0</span>
+                            <span class="suffix"></span>
+                        </div>
+                        <div class="data-label">Grave Violations Against Children (2023)</div>
+                        <div class="data-source">Source: UN Verified Data</div>
+                        <div class="data-line"></div>
+                    </div>
+                </div>
+                <div class="data-insights">
+                    <div class="insight-item mask-reveal">
+                        <h4>The Human Cost</h4>
+                        <p>Children account for only 30% of the world's population but represent 40% of all refugees and 49% of internally displaced people. A child in a conflict zone is three times more likely to be out of school and significantly more likely to experience malnutrition.</p>
+                    </div>
+                    <div class="insight-item mask-reveal">
+                        <h4>Conflict Intensity</h4>
+                        <p>In 2024, five major armed conflicts each caused over 10,000 fatalities: Russia-Ukraine, Israel-Hamas, Myanmar civil war, Sudan civil war, and Ethiopia's subnational conflicts. This represents the highest concentration of high-intensity wars since 2018.</p>
+                    </div>
+                    <div class="insight-item mask-reveal">
+                        <h4>The Growth of Crisis</h4>
+                        <p>The percentage of children living in conflict zones has doubled since the 1990s—from 10% to nearly 19% today. Conflict now drives approximately 80% of all humanitarian needs worldwide.</p>
+                    </div>
+                </div>
+                <p class="destruction-quote mask-reveal">
+                    "Numbers cannot capture the silence left behind. But they demand we do not look away."
+                </p>
+                <div class="sources-footer">
+                    <p>Data verified from: UNHCR Global Trends Report 2024 | SIPRI Yearbook 2025 | UNICEF December 2024 Review | Uppsala Conflict Data Program | UN Office for the Coordination of Humanitarian Affairs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: Diary Gallery -->
+        <section class="page diary" data-page="3">
+            <div class="diary-header">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">FRAGMENTS</span>
+                    <span class="line">OF MEMORY</span>
+                </h2>
+                <p class="diary-intro mask-reveal">
+                    Voices from the quiet moments that survive
+                </p>
+            </div>
+            <div class="diary-gallery-wrapper">
+                <div class="diary-track">
+                    <article class="diary-entry">
+                        <div class="entry-date">March 14, 2023</div>
+                        <p class="entry-text">
+                            "The bombing started at dawn. By noon, the school was gone. But in the rubble, I found my daughter's drawing—sun, house, family. She drew us whole."
+                        </p>
+                        <div class="entry-author">— A.M., Ukraine</div>
+                    </article>
+                    <article class="diary-entry">
+                        <div class="entry-date">July 22, 2023</div>
+                        <p class="entry-text">
+                            "We walked for three days. No water, only hope. My mother carried the photo of her garden. 'When we return,' she said, 'the roses will remember us.'"
+                        </p>
+                        <div class="entry-author">— S.K., Sudan</div>
+                    </article>
+                    <article class="diary-entry">
+                        <div class="entry-date">November 8, 2023</div>
+                        <p class="entry-text">
+                            "The market was empty but the baker still left bread outside his door. 'Someone might need it,' he wrote. Someone always needs kindness."
+                        </p>
+                        <div class="entry-author">— R.T., Syria</div>
+                    </article>
+                    <article class="diary-entry">
+                        <div class="entry-date">January 3, 2024</div>
+                        <p class="entry-text">
+                            "Tonight we heard music. A neighbor played violin from their basement. The sound climbed through the concrete. For five minutes, war paused to listen."
+                        </p>
+                        <div class="entry-author">— M.L., Gaza</div>
+                    </article>
+                    <article class="diary-entry">
+                        <div class="entry-date">May 17, 2024</div>
+                        <p class="entry-text">
+                            "My son asked if peace is a place. I said no, it's a choice we make every morning. 'Then I choose it,' he said, and smiled at the sunrise."
+                        </p>
+                        <div class="entry-author">— K.D., Myanmar</div>
+                    </article>
+                </div>
+            </div>
+            <div class="diary-progress">
+                <div class="diary-progress-bar"></div>
+            </div>
+        </section>
+
+        <!-- Page 4: Bridge -->
+        <section class="page bridge" data-page="4">
+            <div class="bridge-visual">
+                <div class="bridge-particles" id="bridge-particles"></div>
+            </div>
+            <div class="bridge-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">WHAT REMAINS</span>
+                    <span class="line">IS US</span>
+                </h2>
+                <div class="bridge-statements">
+                    <p class="bridge-text mask-reveal">
+                        War divides maps. Humanity bridges them.
+                    </p>
+                    <p class="bridge-text mask-reveal">
+                        Every border is a question: who gets to belong?
+                    </p>
+                    <p class="bridge-text mask-reveal">
+                        Peace is not the absence of noise. It is the presence of justice.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 5: Action & Education Center -->
+        <section class="page action-center" data-page="5">
+            <div class="action-bg"></div>
+            <div class="action-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">BEYOND</span>
+                    <span class="line">AWARENESS</span>
+                </h2>
+                <p class="action-intro mask-reveal">
+                    Understanding conflict is the first step. Action changes the future.
+                </p>
+                
+                <div class="action-tabs">
+                    <button class="action-tab active" data-tab="organizations">Organizations</button>
+                    <button class="action-tab" data-tab="education">Peace Education</button>
+                    <button class="action-tab" data-tab="methods">Resolution Methods</button>
+                    <button class="action-tab" data-tab="history">Peace Milestones</button>
+                </div>
+
+                <div class="tab-content active" id="organizations">
+                    <div class="org-grid">
+                        <div class="org-card">
+                            <h4>International Committee of the Red Cross (ICRC)</h4>
+                            <p>Provides humanitarian protection and assistance to victims of armed conflict worldwide since 1863.</p>
+                            <a href="https://www.icrc.org" target="_blank" rel="noopener">icrc.org</a>
+                        </div>
+                        <div class="org-card">
+                            <h4>UNHCR - The UN Refugee Agency</h4>
+                            <p>Dedicated to saving lives, protecting rights and building a better future for refugees and forcibly displaced communities.</p>
+                            <a href="https://www.unhcr.org" target="_blank" rel="noopener">unhcr.org</a>
+                        </div>
+                        <div class="org-card">
+                            <h4>International Crisis Group</h4>
+                            <p>Independent organization working to prevent wars and shape policies that will build a more peaceful world.</p>
+                            <a href="https://www.crisisgroup.org" target="_blank" rel="noopener">crisisgroup.org</a>
+                        </div>
+                        <div class="org-card">
+                            <h4>Geneva Academy of International Humanitarian Law</h4>
+                            <p>Research and education center providing expertise on armed conflicts and international law.</p>
+                            <a href="https://www.geneva-academy.ch" target="_blank" rel="noopener">geneva-academy.ch</a>
+                        </div>
+                        <div class="org-card">
+                            <h4>Peace Research Institute Oslo (PRIO)</h4>
+                            <p>Independent research institution focusing on peace and conflict studies, conflict trends, and peaceful solutions.</p>
+                            <a href="https://www.prio.org" target="_blank" rel="noopener">prio.org</a>
+                        </div>
+                        <div class="org-card">
+                            <h4>International Rescue Committee</h4>
+                            <p>Responds to the world's worst humanitarian crises, helping people survive and rebuild their lives.</p>
+                            <a href="https://www.rescue.org" target="_blank" rel="noopener">rescue.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="education">
+                    <div class="edu-content">
+                        <div class="edu-section">
+                            <h3>What is Peace Education?</h3>
+                            <p>Peace education is the process of acquiring values, knowledge, and skills to develop attitudes and behaviors that promote peaceful coexistence. It encompasses conflict resolution, human rights education, and understanding the root causes of violence.</p>
+                        </div>
+                        <div class="edu-cards">
+                            <div class="edu-card">
+                                <div class="edu-icon">01</div>
+                                <h4>Conflict Transformation</h4>
+                                <p>Moving beyond managing conflict to addressing root causes. This includes understanding structural violence, systemic inequality, and historical grievances that fuel ongoing disputes.</p>
+                            </div>
+                            <div class="edu-card">
+                                <div class="edu-icon">02</div>
+                                <h4>Restorative Justice</h4>
+                                <p>Focuses on repairing harm rather than punishment. Victims, offenders, and communities work together to heal wounds and rebuild relationships after violence.</p>
+                            </div>
+                            <div class="edu-card">
+                                <div class="edu-icon">03</div>
+                                <h4>Nonviolent Communication</h4>
+                                <p>Developed by Marshall Rosenberg, this approach emphasizes empathy, honest expression, and meeting everyone's needs without coercion or force.</p>
+                            </div>
+                            <div class="edu-card">
+                                <div class="edu-icon">04</div>
+                                <h4>Trauma Healing</h4>
+                                <p>Recognizing that unaddressed trauma perpetuates cycles of violence. Community-based healing approaches are essential for sustainable peace.</p>
+                            </div>
+                        </div>
+                        <div class="edu-quote">
+                            <blockquote>"Peace is not merely a distant goal, but a means by which we arrive at that goal." — Martin Luther King Jr.</blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="methods">
+                    <div class="methods-content">
+                        <div class="method-category">
+                            <h3>Diplomatic Approaches</h3>
+                            <div class="method-list">
+                                <div class="method-item">
+                                    <h4>Mediation</h4>
+                                    <p>A neutral third party facilitates communication between conflicting parties to reach voluntary agreements. Used successfully in the Good Friday Agreement (Northern Ireland, 1998) and the Oslo Accords.</p>
+                                </div>
+                                <div class="method-item">
+                                    <h4>Arbitration</h4>
+                                    <p>Conflicting parties agree to submit their dispute to a third party whose decision is binding. The Permanent Court of Arbitration in The Hague has resolved territorial and maritime disputes since 1899.</p>
+                                </div>
+                                <div class="method-item">
+                                    <h4>Track II Diplomacy</h4>
+                                    <p>Unofficial, back-channel negotiations involving non-governmental actors, academics, and civil society. Often paves the way for official government negotiations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="method-category">
+                            <h3>Grassroots & Civil Society</h3>
+                            <div class="method-list">
+                                <div class="method-item">
+                                    <h4>Peace Committees</h4>
+                                    <p>Local community structures that mediate disputes before they escalate. Successfully used in Kenya after post-election violence (2008) and in various African traditional justice systems.</p>
+                                </div>
+                                <div class="method-item">
+                                    <h4>Intergroup Contact</h4>
+                                    <p>Bringing together members of opposing groups in cooperative settings. Research by Gordon Allport and others demonstrates reduced prejudice through sustained, equal-status contact.</p>
+                                </div>
+                                <div class="method-item">
+                                    <h4>Truth and Reconciliation</h4>
+                                    <p>Public forums where victims share experiences and perpetrators acknowledge wrongdoing. Most famous example: South Africa's TRC (1996-2003), also used in Rwanda, Colombia, and Canada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="history">
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1899</div>
+                            <div class="timeline-content">
+                                <h4>First Hague Peace Conference</h4>
+                                <p>26 nations gathered to discuss arms limitation and peaceful dispute resolution, establishing early frameworks for international humanitarian law.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1945</div>
+                            <div class="timeline-content">
+                                <h4>United Nations Established</h4>
+                                <p>Created to prevent future world wars. The UN Charter prohibits the use of force except in self-defense, establishing collective security mechanisms.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1948</div>
+                            <div class="timeline-content">
+                                <h4>Universal Declaration of Human Rights</h4>
+                                <p>First global articulation of fundamental human rights to be universally protected, providing the foundation for human rights-based approaches to peace.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1949</div>
+                            <div class="timeline-content">
+                                <h4>Geneva Conventions</h4>
+                                <p>Four treaties establishing international legal standards for humanitarian treatment in war, protecting civilians, prisoners of war, and wounded soldiers.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1996</div>
+                            <div class="timeline-content">
+                                <h4>South African Truth and Reconciliation Commission</h4>
+                                <p>Revolutionary approach to post-apartheid justice, prioritizing truth-telling and reconciliation over prosecution, influencing transitional justice worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1998</div>
+                            <div class="timeline-content">
+                                <h4>Good Friday Agreement</h4>
+                                <p>Ended 30 years of conflict in Northern Ireland through multi-party negotiations, demonstrating that even deeply entrenched sectarian conflicts can be resolved.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1998</div>
+                            <div class="timeline-content">
+                                <h4>Rome Statute — ICC</h4>
+                                <p>Established the International Criminal Court to prosecute genocide, crimes against humanity, war crimes, and aggression when national courts fail.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">2016</div>
+                            <div class="timeline-content">
+                                <h4>Colombia Peace Agreement</h4>
+                                <p>Ended 52 years of civil war between FARC and the Colombian government. Included innovative provisions on transitional justice, land reform, and political participation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 6: Interactive Gallery -->
+        <section class="page gallery" data-page="6">
+            <div class="gallery-bg"></div>
+            <div class="gallery-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">MOMENTS</span>
+                    <span class="line">OF HOPE</span>
+                </h2>
+                <p class="gallery-intro mask-reveal">
+                    Images that remind us what we are fighting for
+                </p>
+                <div class="gallery-grid">
+                    <div class="gallery-item large" onclick="openLightbox(0)">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80" alt="Children smiling together - hope for peace" loading="lazy" onerror="this.src='https://placehold.co/800x600/2d3748/d4af37?text=Children+Our+Future'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Children - Our Future</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(1)">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Peaceful sunrise horizon over mountains" loading="lazy" onerror="this.src='https://placehold.co/600x800/2d3748/d4af37?text=Peaceful+Horizons'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Peaceful Horizons</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(2)">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Diverse hands stacked together in unity" loading="lazy" onerror="this.src='https://placehold.co/600x600/2d3748/d4af37?text=Unity+in+Diversity'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Unity in Diversity</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(3)">
+                        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80" alt="Community holding hands in circle" loading="lazy" onerror="this.src='https://placehold.co/600x600/2d3748/d4af37?text=Community+Strength'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Community Strength</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(4)">
+                        <img src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?w=600&q=80" alt="Dove flying over peaceful landscape - freedom" loading="lazy" onerror="this.src='https://placehold.co/600x800/2d3748/d4af37?text=Freedom+%26+Peace'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Freedom & Peace</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item large" onclick="openLightbox(5)">
+                        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f0687?w=800&q=80" alt="Human hands reaching together - every life matters" loading="lazy" onerror="this.src='https://placehold.co/800x600/2d3748/d4af37?text=Every+Life+Matters'">
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Every Life Matters</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lightbox -->
+            <div class="lightbox" id="lightbox">
+                <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+                <button class="lightbox-nav prev" onclick="changeImage(-1)">&#8249;</button>
+                <img src="" alt="Gallery image" id="lightbox-img">
+                <button class="lightbox-nav next" onclick="changeImage(1)">&#8250;</button>
+                <p class="lightbox-caption" id="lightbox-caption"></p>
+            </div>
+        </section>
+
+        <!-- Page 7: Healing Cursor - Gentle Touch -->
+        <section class="page healing-cursor" data-page="7">
+            <canvas id="healing-canvas"></canvas>
+            <div class="healing-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">THE GENTLE</span>
+                    <span class="line">TOUCH</span>
+                </h2>
+                <p class="healing-intro mask-reveal">
+                    Move through chaos with empathy. Your presence calms the storm.
+                </p>
+                <div class="healing-hint mask-reveal">
+                    <span>Hover to heal • Trail leaves peace</span>
+                </div>
+            </div>
+            <div class="cursor-trail" id="cursor-trail"></div>
+        </section>
+
+        <!-- Page 8: Global Pulse -->
+        <section class="page global-pulse" data-page="8">
+            <div class="pulse-bg"></div>
+            <canvas id="pulse-canvas"></canvas>
+            <div class="pulse-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">THE SHARED</span>
+                    <span class="line">PULSE</span>
+                </h2>
+                <p class="pulse-subtitle mask-reveal">
+                    Universal frequency of the shared breath
+                </p>
+                <div class="active-pulse" id="active-pulse">
+                    <span class="pulse-city">Waiting for pulse...</span>
+                    <span class="pulse-time"></span>
+                    <span class="pulse-peace"></span>
+                </div>
+            </div>
+            <div class="city-ticker" id="city-ticker"></div>
+            <div class="pulse-hint mask-reveal">
+                <span>200 cities breathing together</span>
+            </div>
+        </section>
+
+        <!-- Page 9: Constellation of Intent -->
+        <section class="page constellation" data-page="9">
+            <canvas id="constellation-canvas"></canvas>
+            <div class="constellation-content">
+                <h2 class="constellation-title mask-reveal">
+                    <span class="line">CONSTELLATION</span>
+                    <span class="line">OF INTENT</span>
+                </h2>
+                <p class="constellation-subtitle mask-reveal">
+                    The topography of peace is written in light, not in borders
+                </p>
+                <div class="constellation-text">
+                    <p class="mask-reveal">Here, every flicker is a testament to the fragile resilience of the human spirit.</p>
+                    <p class="mask-reveal">In these margins, the "Global Pulse" tracks the unseen dialogue between souls. A whisper in Paris echoes as a prayer in Kabul.</p>
+                </div>
+                <div class="globe-hint mask-reveal">
+                    <span>Hold the globe to synchronize your pulse with the world</span>
+                </div>
+            </div>
+            <div class="floating-labels" id="floating-labels"></div>
+        </section>
+
+        <!-- Page 10: Zen Timer -->
+        <section class="page zen-timer" data-page="10">
+            <canvas id="zen-canvas"></canvas>
+            <div class="zen-overlay" id="zen-overlay"></div>
+            <div class="zen-content" id="zen-content">
+                <h2 class="zen-title mask-reveal">
+                    <span class="line">BREATHE</span>
+                </h2>
+                <p class="zen-subtitle mask-reveal">
+                    Hold to begin the journey within
+                </p>
+                <div class="timer-container" id="timer-container">
+                    <div class="timer-circle" id="timer-circle">
+                        <span class="timer-count" id="timer-count">60</span>
+                        <span class="timer-label">seconds</span>
+                    </div>
+                    <div class="timer-wave" id="timer-wave"></div>
+                </div>
+                <button class="zen-start-btn" id="zen-start-btn" onmousedown="startZenTimer()" onmouseup="cancelZenTimer()" onmouseleave="cancelZenTimer()" ontouchstart="startZenTimer()" ontouchend="cancelZenTimer()">
+                    <span class="btn-text">Hold for Peace</span>
+                    <div class="btn-hold-progress" id="btn-hold-progress"></div>
+                </button>
+            </div>
+            <div class="zen-manifesto" id="zen-manifesto">
+                <h3>PEACE BEGINS WITHIN</h3>
+            </div>
+        </section>
+
+        <!-- Page 11: Compass of Empathy -->
+        <section class="page compass-empathy" data-page="11">
+            <canvas id="compass-canvas"></canvas>
+            <div class="compass-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">COMPASS OF</span>
+                    <span class="line">EMPATHY</span>
+                </h2>
+                <p class="compass-subtitle mask-reveal">
+                    Distance is an illusion
+                </p>
+                <div class="compass-message mask-reveal">
+                    <p>The breath you take is shared with those 8,000 miles away.</p>
+                </div>
+                <div class="location-status" id="location-status">
+                    <button class="compass-btn" id="compass-btn" onclick="requestLocation()">
+                        <span>Share Your Light</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <p class="location-hint">Your location helps connect you to the world</p>
+                </div>
+                <div class="connection-info" id="connection-info">
+                    <span class="you-marker">YOU</span>
+                    <span class="connection-line"></span>
+                    <span class="they-marker" id="they-marker">...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 12: Human Cost Index -->
+        <section class="page human-cost" data-page="12">
+            <canvas id="cost-canvas"></canvas>
+            <div class="human-cost-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">THE HUMAN</span>
+                    <span class="line">COST INDEX</span>
+                </h2>
+                <p class="cost-subtitle mask-reveal">
+                    What we lose when we choose conflict
+                </p>
+                
+                <!-- Resource Converter -->
+                <div class="resource-converter">
+                    <div class="converter-side weapon-side">
+                        <h3 class="converter-label">Military Spending</h3>
+                        <div class="weapon-options">
+                            <button class="weapon-btn active" data-weapon="carrier" data-cost="13000000000" data-source="US Congressional Budget Office">
+                                <span class="weapon-icon">🚢</span>
+                                <span class="weapon-name">1 Aircraft Carrier</span>
+                                <span class="weapon-cost">$13 Billion</span>
+                            </button>
+                            <button class="weapon-btn" data-weapon="missile" data-cost="2000000" data-source="US Department of Defense FY2024">
+                                <span class="weapon-icon">🚀</span>
+                                <span class="weapon-name">1 Cruise Missile</span>
+                                <span class="weapon-cost">$2 Million</span>
+                            </button>
+                            <button class="weapon-btn" data-weapon="submarine" data-cost="3000000000" data-source="Naval Sea Systems Command">
+                                <span class="weapon-icon">⚓</span>
+                                <span class="weapon-name">1 Nuclear Submarine</span>
+                                <span class="weapon-cost">$3 Billion</span>
+                            </button>
+                            <button class="weapon-btn" data-weapon="day" data-cost="2500000000" data-source="Brown University Cost of War Project">
+                                <span class="weapon-icon">💣</span>
+                                <span class="weapon-name">1 Day of War</span>
+                                <span class="weapon-cost">$2.5 Billion</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="converter-arrow">
+                        <div class="arrow-line"></div>
+                        <span class="arrow-text">COULD BE</span>
+                    </div>
+                    
+                    <div class="converter-side resource-side">
+                        <h3 class="converter-label">Social Resources</h3>
+                        <div class="resource-display" id="resource-display">
+                            <div class="resource-particles" id="resource-particles"></div>
+                            <div class="resource-info">
+                                <span class="resource-number" id="resource-number">5,200</span>
+                                <span class="resource-unit" id="resource-unit">Schools Built</span>
+                            </div>
+                        </div>
+                        <div class="resource-alternatives">
+                            <button class="alt-btn active" data-alt="schools" data-multiplier="400">
+                                <span>Schools</span>
+                            </button>
+                            <button class="alt-btn" data-alt="water" data-multiplier="2000000">
+                                <span>People with Clean Water</span>
+                            </button>
+                            <button class="alt-btn" data-alt="food" data-multiplier="50000000">
+                                <span>Meals for Children</span>
+                            </button>
+                            <button class="alt-btn" data-alt="health" data-multiplier="100000">
+                                <span>Healthcare Access</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p class="converter-source" style="text-align: center; font-size: 0.65rem; color: var(--color-text-muted); margin-top: 1rem; letter-spacing: 0.1em;">Cost data: Congressional Budget Office, DOD FY2024, NAVSEA. Social impact estimates based on World Bank / UNICEF development indicators</p>
+
+                <!-- Invisible Drain Section -->
+                <div class="invisible-drain">
+                    <h3 class="drain-title">The Invisible Drain</h3>
+                    <div class="drain-grid">
+                        <div class="drain-card" data-source="UNEP / Conflict and Environment Observatory">
+                            <span class="drain-icon">🌍</span>
+                            <span class="drain-number" data-value="250000">0</span>
+                            <span class="drain-label">Tons CO2/Month</span>
+                            <span class="drain-desc">Modern conflict emissions</span>
+                        </div>
+                        <div class="drain-card" data-source="World Bank / Environmental Protection Agency">
+                            <span class="drain-icon">🏜️</span>
+                            <span class="drain-number" data-value="15">0</span>
+                            <span class="drain-label">% Land Degraded</span>
+                            <span class="drain-desc">Post-conflict zones</span>
+                        </div>
+                        <div class="drain-card" data-source="IMF / Centre for Economic Policy Research">
+                            <span class="drain-icon">📉</span>
+                            <span class="drain-number" data-value="25">0</span>
+                            <span class="drain-label">Years GDP Recovery</span>
+                            <span class="drain-desc">Average after civil war</span>
+                        </div>
+                        <div class="drain-card" data-source="UNDP / Water Resources Institute">
+                            <span class="drain-icon">🌊</span>
+                            <span class="drain-number" data-value="40">0</span>
+                            <span class="drain-label">% Water Polluted</span>
+                            <span class="drain-desc">War-affected regions</span>
+                        </div>
+                    </div>
+                    <p class="drain-quote">
+                        "War is the ultimate environmental disaster. One month of modern conflict produces more CO2 than an entire city in a year."
+                    </p>
+                    <p class="drain-source" style="text-align: center; font-size: 0.65rem; color: var(--color-text-muted); margin-top: 1rem; letter-spacing: 0.1em;">Source: Conflict and Environment Observatory (CEOBS) / Brown University Cost of War Project</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 13: Treaty Archive -->
+        <section class="page treaty-archive" data-page="13">
+            <div class="treaty-bg"></div>
+            <div class="treaty-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">THE TREATY</span>
+                    <span class="line">ARCHIVE</span>
+                </h2>
+                <p class="treaty-subtitle mask-reveal">
+                    Words that ended wars
+                </p>
+                
+                <div class="treaty-scroll-container">
+                    <div class="treaty-scroll" id="treaty-scroll">
+                        <div class="treaty-item" data-treaty="munster" data-region="europe" data-year="1648">
+                            <div class="treaty-card">
+                                <span class="treaty-year">1648</span>
+                                <h3 class="treaty-name">Peace of Westphalia</h3>
+                                <p class="treaty-location">Münster, Germany</p>
+                                <p class="treaty-source" style="font-size: 0.6rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Source: United Nations Treaty Series</p>
+                                <p class="treaty-excerpt">"Let there be a Christian, universal, and perpetual peace..."</p>
+                                <div class="treaty-impact">
+                                    <span class="impact-stat">+400 years</span>
+                                    <span class="impact-label">European stability framework</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="treaty-item" data-treaty="geneva" data-region="global" data-year="1949">
+                            <div class="treaty-card">
+                                <span class="treaty-year">1949</span>
+                                <h3 class="treaty-name">Geneva Conventions</h3>
+                                <p class="treaty-location">Geneva, Switzerland</p>
+                                <p class="treaty-source" style="font-size: 0.6rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Source: ICRC International Humanitarian Law Database</p>
+                                <p class="treaty-excerpt">"Persons taking no active part in hostilities... shall be treated humanely..."</p>
+                                <div class="treaty-impact">
+                                    <span class="impact-stat">196 countries</span>
+                                    <span class="impact-label">Ratified worldwide</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="treaty-item" data-treaty="belfast" data-region="europe" data-year="1998">
+                            <div class="treaty-card">
+                                <span class="treaty-year">1998</span>
+                                <h3 class="treaty-name">Good Friday Agreement</h3>
+                                <p class="treaty-location">Belfast, Northern Ireland</p>
+                                <p class="treaty-source" style="font-size: 0.6rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Source: UK Government / Northern Ireland Statistics</p>
+                                <p class="treaty-excerpt">"We must never forget those who have died or been injured..."</p>
+                                <div class="treaty-impact">
+                                    <span class="impact-stat">-90%</span>
+                                    <span class="impact-label">Conflict-related deaths</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="treaty-item" data-treaty="oslo" data-region="middle-east" data-year="1993">
+                            <div class="treaty-card">
+                                <span class="treaty-year">1993</span>
+                                <h3 class="treaty-name">Oslo Accords</h3>
+                                <p class="treaty-location">Washington D.C., USA</p>
+                                <p class="treaty-source" style="font-size: 0.6rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Source: US Department of State / Israeli-Palestinian Interim Agreement</p>
+                                <p class="treaty-excerpt">"It is time to put an end to decades of confrontation and conflict..."</p>
+                                <div class="treaty-impact">
+                                    <span class="impact-stat">Recognition</span>
+                                    <span class="impact-label">Mutual recognition achieved</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="treaty-item" data-treaty="paris" data-region="asia" data-year="1973">
+                            <div class="treaty-card">
+                                <span class="treaty-year">1973</span>
+                                <h3 class="treaty-name">Paris Peace Accords</h3>
+                                <p class="treaty-location">Paris, France</p>
+                                <p class="treaty-source" style="font-size: 0.6rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Source: US State Department Office of the Historian</p>
+                                <p class="treaty-excerpt">"The United States and all other countries respect the independence, sovereignty..."</p>
+                                <div class="treaty-impact">
+                                    <span class="impact-stat">End</span>
+                                    <span class="impact-label">US involvement in Vietnam War</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="treaty-map" id="treaty-map">
+                    <canvas id="treaty-map-canvas"></canvas>
+                    <div class="map-info" id="map-info">
+                        <span class="map-region">Select a treaty to see impact</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 14: Displaced Voices -->
+        <section class="page displaced-voices" data-page="14">
+            <canvas id="migration-canvas"></canvas>
+            <div class="displaced-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">DISPLACED</span>
+                    <span class="line">VOICES</span>
+                </h2>
+                <p class="displaced-subtitle mask-reveal">
+                    Every number is a story interrupted
+                </p>
+                
+                <!-- Migration Stats -->
+                <div class="migration-stats">
+                    <div class="stat-card" data-source="UNHCR Global Trends Report 2024">
+                        <span class="stat-number" id="refugee-count">35,300,000</span>
+                        <span class="stat-label">Refugees Worldwide</span>
+                    </div>
+                    <div class="stat-card" data-source="IDMC Global Report 2024">
+                        <span class="stat-number" id="idp-count">62,500,000</span>
+                        <span class="stat-label">Internally Displaced</span>
+                    </div>
+                    <div class="stat-card" data-source="UNHCR Statelessness Report 2024">
+                        <span class="stat-number" id="stateless-count">4,400,000</span>
+                        <span class="stat-label">Stateless Persons</span>
+                    </div>
+                </div>
+                <p class="stats-source" style="text-align: center; font-size: 0.65rem; color: var(--color-text-muted); margin-top: 1rem; letter-spacing: 0.1em;">Data sources: UNHCR, Internal Displacement Monitoring Centre (IDMC)</p>
+                
+                <!-- Migration Paths -->
+                <div class="migration-paths" id="migration-paths">
+                    <div class="path-item" data-origin="Syria" data-dest="Turkey" data-refugees="3400000">
+                        <div class="path-line"></div>
+                        <div class="path-dot origin" data-city="Damascus">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-dot dest" data-city="Istanbul">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-info">
+                            <span class="path-count">3.4M</span>
+                            <span class="path-route">Syria → Turkey</span>
+                            <span class="path-source" style="font-size: 0.5rem; color: var(--color-text-muted); display: block; margin-top: 0.25rem;">Source: UNHCR Syria Regional Response 2024</span>
+                        </div>
+                    </div>
+                    
+                    <div class="path-item" data-origin="Ukraine" data-dest="Poland" data-refugees="950000">
+                        <div class="path-line"></div>
+                        <div class="path-dot origin" data-city="Kyiv">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-dot dest" data-city="Warsaw">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-info">
+                            <span class="path-count">950K</span>
+                            <span class="path-route">Ukraine → Poland</span>
+                            <span class="path-source" style="font-size: 0.5rem; color: var(--color-text-muted); display: block; margin-top: 0.25rem;">Source: UNHCR Ukraine Response Data 2024</span>
+                        </div>
+                    </div>
+                    
+                    <div class="path-item" data-origin="Venezuela" data-dest="Colombia" data-refugees="2600000">
+                        <div class="path-line"></div>
+                        <div class="path-dot origin" data-city="Caracas">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-dot dest" data-city="Bogotá">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="path-info">
+                            <span class="path-count">2.6M</span>
+                            <span class="path-route">Venezuela → Colombia</span>
+                            <span class="path-source" style="font-size: 0.5rem; color: var(--color-text-muted); display: block; margin-top: 0.25rem;">Source: R4V Platform / Colombia Migration Statistics 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Individual Story Modal -->
+                <div class="story-modal" id="story-modal">
+                    <div class="story-content">
+                        <button class="story-close" onclick="closeStory()">&times;</button>
+                        <div class="story-header">
+                            <span class="story-name" id="story-name">Amina</span>
+                            <span class="story-age" id="story-age">12 years old</span>
+                        </div>
+                        <div class="story-day" id="story-day">
+                            <h4>A Day in the Life</h4>
+                            <p id="story-text">"I wake up in the tent. My mother is already making breakfast on the small stove. My brother and I walk 2 kilometers to the school tent. I want to be a doctor when I grow up, to help people who are hurt like my father was."</p>
+                        </div>
+                        <div class="story-stats">
+                            <div class="lost-potential">
+                                <span class="potential-label">Lost Potential</span>
+                                <span class="potential-desc" id="potential-desc">If 100,000 children like Amina miss school, humanity loses 15,000 future scientists, doctors, and engineers.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="displaced-quote">
+                    "Statistics don't bleed. People do. Every number is a story interrupted mid-sentence."
+                </p>
+                
+                <button class="story-btn" onclick="showRandomStory()">
+                    <span>Read Someone's Day</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 15: Interactive Peace Games -->
+        <section class="page games" data-page="15" id="games-section">
+            <div class="games-bg"></div>
+            <div class="games-content">
+                <h2 class="section-title mask-reveal">
+                    <span class="line">INTERACTIVE</span>
+                    <span class="line">PEACE GAMES</span>
+                </h2>
+                <p class="games-intro mask-reveal">Learn about peace through play. Six interactive experiences exploring trust, empathy, and cooperation.</p>
+                
+                <div class="games-grid">
+                    <!-- Game 1: Evolution of Trust -->
+                    <div class="game-card" onclick="openGame('trust')">
+                        <div class="game-icon">🤝</div>
+                        <h3 class="game-title">The Evolution of Trust</h3>
+                        <p class="game-desc">Based on the Prisoner's Dilemma. Trade with AI civilizations and discover why "Tit-for-Tat" creates lasting peace.</p>
+                        <div class="game-tags">
+                            <span class="tag">Game Theory</span>
+                            <span class="tag">Strategy</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    
+                    <!-- Game 2: Empathy Decoder -->
+                    <div class="game-card" onclick="openGame('empathy')">
+                        <div class="game-icon">💙</div>
+                        <h3 class="game-title">The Empathy Decoder</h3>
+                        <p class="game-desc">Decode aggressive language using Non-Violent Communication. Transform anger into understanding.</p>
+                        <div class="game-tags">
+                            <span class="tag">NVC</span>
+                            <span class="tag">Communication</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    
+                    <!-- Game 3: Ripple Balance -->
+                    <div class="game-card" onclick="openGame('ripple')">
+                        <div class="game-icon">🌊</div>
+                        <h3 class="game-title">The Ripple Balance</h3>
+                        <p class="game-desc">Plant peace seeds in a 3D network. Watch cooperation spread and stabilize global systems.</p>
+                        <div class="game-tags">
+                            <span class="tag">Systems Thinking</span>
+                            <span class="tag">3D Network</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    
+                    <!-- Game 4: Truth Lens -->
+                    <div class="game-card" onclick="openGame('truth')">
+                        <div class="game-icon">🔍</div>
+                        <h3 class="game-title">The Truth Lens</h3>
+                        <p class="game-desc">Swipe away bias and misinformation. Learn to identify facts vs. manipulation in media.</p>
+                        <div class="game-tags">
+                            <span class="tag">Media Literacy</span>
+                            <span class="tag">Critical Thinking</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    
+                    <!-- Game 5: Zero-Sum Breaker -->
+                    <div class="game-card" onclick="openGame('zer sum')">
+                        <div class="game-icon">⚖️</div>
+                        <h3 class="game-title">Zero-Sum Breaker</h3>
+                        <p class="game-desc">Manage two 3D territories. See how cooperation creates abundance while conflict destroys.</p>
+                        <div class="game-tags">
+                            <span class="tag">Economics</span>
+                            <span class="tag">Simulation</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    
+                    <!-- Game 6: Human Mosaic -->
+                    <div class="game-card" onclick="openGame('mosaic')">
+                        <div class="game-icon">🧩</div>
+                        <h3 class="game-title">The Human Mosaic</h3>
+                        <p class="game-desc">Find shared humanity in scattered particles. Discover what unites us across all differences.</p>
+                        <div class="game-tags">
+                            <span class="tag">Identity</span>
+                            <span class="tag">Unity</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 16: Closing Message -->
+        <section class="page closing" data-page="16">
+            <div class="closing-bg"></div>
+            <canvas id="closing-canvas"></canvas>
+            <div class="closing-content">
+                <h2 class="closing-title mask-reveal">
+                    <span class="line">THE SILENCE</span>
+                    <span class="line">WE SEEK</span>
+                </h2>
+                <p class="closing-text mask-reveal">
+                    is not empty. It is full of everything we could become.
+                </p>
+                <div class="closing-message">
+                    <p class="message-text">
+                        "Peace is not merely the absence of war, but the presence of justice, understanding, and compassion. 
+                        Every small act of kindness ripples outward, creating waves of change that can transform our world."
+                    </p>
+                    <p class="message-author">— A Message to All Visitors</p>
+                </div>
+                <div class="closing-actions">
+                    <a href="https://www.icrc.org/en/donate" target="_blank" rel="noopener" class="action-link mask-reveal">
+                        <span>Support Peace Organizations</span>
+                        <div class="link-arrow"></div>
+                    </a>
+                    <a href="https://www.unhcr.org/us/how-to-help.html" target="_blank" rel="noopener" class="action-link mask-reveal">
+                        <span>Donate to Refugee Aid</span>
+                        <div class="link-arrow"></div>
+                    </a>
+                    <a href="https://www.unicef.org/emergencies" target="_blank" rel="noopener" class="action-link mask-reveal">
+                        <span>Help Children in Crisis</span>
+                        <div class="link-arrow"></div>
+                    </a>
+                    <button class="action-link mask-reveal share-btn" onclick="shareMessage()">
+                        <span>Share This Message</span>
+                        <div class="link-arrow"></div>
+                    </button>
+                </div>
+                <footer class="site-footer">
+                    <div class="footer-line"></div>
+                    <p class="footer-text">
+                        Created with hope for a quieter world.
+                    </p>
+                    <p class="footer-copyright">
+                        © 2026 KleeAI. All rights reserved. | Made with love for peace.
+                    </p>
+                    <p class="footer-year">2026</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Modals -->
+    <div id="game-modal" class="game-modal">
+        <div class="modal-backdrop" onclick="closeGame()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame()">×</button>
+            <div id="game-container" class="game-container"></div>
+        </div>
+    </div>
+
+    <!-- Time-based Color Filter -->
+    <div class="time-filter" id="time-filter"></div>
+    
+    <!-- Time Indicator -->
+    <div class="time-indicator" id="time-indicator"></div>
+    
+    <!-- Emotion Code -->
+    <div class="emotion-code" id="emotion-code"></div>
+    
+    <!-- Proof of Intent Stamp -->
+    <div class="proof-stamp" id="proof-stamp">
+        <span class="proof-label">Digital Proof of Intent</span>
+        <span class="proof-hash" id="proof-hash"></span>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
